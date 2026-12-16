@@ -1,0 +1,136 @@
+/******************************************************************************
+Basic Implementation of Circular Queue
+*******************************************************************************/
+#include <iostream>
+using namespace std;
+
+class CircularQueue{
+    private:
+        int front;
+        int rear;
+        int arr[5];
+        int itemcount;
+    public:
+        CircularQueue(){
+            front = -1;
+            rear = -1;
+            itemcount = 0;
+            for (int i=0; i<5; i++){
+                arr[i] = 0;
+            }
+        }
+        bool isEmpty(){
+            if(front == -1 && rear == -1){
+                return true;
+            }else{
+                return false;
+            }
+        }
+
+        bool isFull(){
+            if((rear+1)%5 == front){
+                return true;
+            }else{
+                return false;
+            }
+        }
+
+        int count(){
+            return itemcount;
+        }
+
+        void enqueue(int val){
+            if(isFull()){
+                cout << "This value cannot be enqueued because queue is full" << endl;
+                return;
+            }else if(isEmpty()){
+                front = 0;
+                rear = 0;
+            }else{
+                rear = (rear+1)%5;
+            }
+            arr[rear] = val;
+            itemcount++;
+        }
+        int dequeue(){
+            int x;
+            if(isEmpty()){
+                cout << "There is no value in the queue" << endl;
+                return 0;
+            }
+            else if(front == rear){
+                x  = arr[front];
+                arr[front] = 0;
+                front = -1;
+                rear = -1;
+            }else{
+                x = arr[front];
+                arr[front] = 0;
+                front = (front+1)%5;
+            }
+            itemcount--;
+            return x;
+        }
+        void display(){
+            for(int i = 0; i < 5; i++){
+                cout << arr[i] << " "  ;
+            }
+            cout << endl;
+        }
+};
+
+int main()
+{
+    CircularQueue q;
+    int option;
+    
+    do{
+        cout << "Enter an option from the below menu" << endl;
+        cout << "1. isEmpty" << endl;
+        cout << "2. isFull" << endl;
+        cout << "3. count" << endl;
+        cout << "4. enqueue" << endl;
+        cout << "5. dequeue" << endl;
+        cout << "6. display" << endl;
+        cout << "0. To exit" << endl;
+        cin >> option;
+        switch(option){
+            case 0:
+                break;
+            case 1:
+                if (q.isEmpty()){
+                    cout << "Queue is Empty" << endl;
+                }else{
+                    cout << "Queue is not empty" << endl;
+                }
+                break;
+            case 2:
+                if (q.isFull()){
+                    cout << "Queue is Full" << endl;
+                }else{
+                    cout << "Queue is not full" << endl;
+                }
+                break;
+            case 3:
+                cout << "The count value is " << q.count() << endl;
+                break;
+            case 4:
+                cout << "Enter the value to be inserted" << endl;
+                int val;
+                cin >> val;
+                q.enqueue(val);
+                break;
+            case 5:
+                cout << "The value dequeued is " << q.dequeue() << endl;
+                break;
+            case 6:
+                cout << "Displaying all the values in a Queue " << endl;
+                q.display();
+                break;
+            default:
+                cout << "Enter a valid option" << endl;
+                break;
+        }
+    }while(option != 0);
+    return 0;
+}
