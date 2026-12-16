@@ -56,13 +56,13 @@ class Queue{
                 return 0;
             }
             else if(front == rear){
-                x  = arr[rear];
-                arr[rear] = 0;
+                x  = arr[front];
+                arr[front] = 0;
                 front = -1;
                 rear = -1;
             }else{
-                x = arr[rear];
-                arr[rear] = 0;
+                x = arr[front];
+                arr[front] = 0;
                 rear--;
             }
             return x;
