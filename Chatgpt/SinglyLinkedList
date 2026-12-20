@@ -93,11 +93,21 @@ class SinglyLinkedList{
         void InsertNode(int k, Node* n){
             Node* ptr = nodeExists(k);
             if(ptr != nullptr){
-                Node* temp = head;
-                while(temp)
+                if(nodeExists(n->key) != nullptr){
+                    cout << "It should be a unique key " << n->key << endl;                    
+                }else{
+                Node* temp = ptr;
+                n->next = ptr->next;
+                ptr->next = n;                
+                cout << "Node Inserted " << endl;    
+                }
             }else{
                 cout << "InsertNode: The key" << k << " doesnot exist " << endl;
             }
+        }
+        
+        void DeleteNode(int k){
+            
         }
 };
 
