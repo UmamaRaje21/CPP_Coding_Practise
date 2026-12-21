@@ -90,7 +90,7 @@ class SinglyLinkedList{
             }
         }
         
-        void InsertNode(int k, Node* n){
+        void insertNode(int k, Node* n){
             Node* ptr = nodeExists(k);
             if(ptr != nullptr){
                 if(nodeExists(n->key) != nullptr){
@@ -106,29 +106,33 @@ class SinglyLinkedList{
             }
         }
         
-        void DeleteNode(int k){
-            if(head == nullptr){
-                cout << "There are no Nodes to be deleted " << endl;
+        void deleteNode(int k) {
+            if (head == nullptr) {
+                cout << "There are no Nodes to be deleted" << endl;
                 return;
-            }else if(nodeExists(k) == nullptr){
-                cout << "There is no Node with key value " << k << endl;
-                return;
-            }else{
-                if (head->key == k){
-                    if(head->next == nullptr){
-                        head = nullptr;
-                    }else{
-                        head = head->next;
-                    }
-                }else{
-                    Node* temp = head;
-                    while(temp->next != nullptr){
-                        
-                        temp = temp->next;    
-                    }
-                }
             }
-            
+        
+            if (head->key == k) {
+                head = head->next;
+                cout << "Node Unlinked with key value " << k << endl;
+                return;
+            }
+        
+            Node* prevptr = head;
+            Node* currentptr = head->next;
+        
+            while (currentptr != nullptr && currentptr->key != k) {
+                prevptr = currentptr;
+                currentptr = currentptr->next;
+            }
+        
+            if (currentptr == nullptr) {
+                cout << "Node does not exist with key value " << k << endl;
+                return;
+            }
+        
+            prevptr->next = currentptr->next;
+            cout << "Node Unlinked with key value " << k << endl;
         }
 };
 
