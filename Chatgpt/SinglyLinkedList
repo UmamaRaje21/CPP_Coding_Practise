@@ -107,6 +107,27 @@ class SinglyLinkedList{
         }
         
         void DeleteNode(int k){
+            if(head == nullptr){
+                cout << "There are no Nodes to be deleted " << endl;
+                return;
+            }else if(nodeExists(k) == nullptr){
+                cout << "There is no Node with key value " << k << endl;
+                return;
+            }else{
+                if (head->key == k){
+                    if(head->next == nullptr){
+                        head = nullptr;
+                    }else{
+                        head = head->next;
+                    }
+                }else{
+                    Node* temp = head;
+                    while(temp->next != nullptr){
+                        
+                        temp = temp->next;    
+                    }
+                }
+            }
             
         }
 };
