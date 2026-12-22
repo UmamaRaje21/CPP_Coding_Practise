@@ -43,7 +43,7 @@ class SinglyLinkedList{
         Node* nodeExists(int k){
             Node* temp = nullptr;
             Node* ptr = head;
-            while(ptr->next != nullptr){
+            while(ptr != nullptr){
                 if (ptr->key == k){
                     temp = ptr;
                     return temp;
@@ -133,6 +133,36 @@ class SinglyLinkedList{
         
             prevptr->next = currentptr->next;
             cout << "Node Unlinked with key value " << k << endl;
+        }
+        
+        void deleteNode(int k) {
+            
+            Node* temp_ptr = nodeExists(k);
+            if(temp_ptr != nullptr){
+                // Head Pointer
+                if(temp_ptr == head){
+                    //Only head Node
+                    if(head->next == nullptr){
+                        head = nullptr;
+                    }else{               // Head Node with following node
+                        head = head->next;
+                    }
+                }else{
+                    Node* currentptr = head;
+                    while(currentptr->next != temp_ptr){
+                        currentptr = currentptr->next;
+                    }
+                    if(temp_ptr->next == nullptr){
+                        currentptr->next = nullptr;
+                    }else{
+                        currentptr->next = temp_ptr->next;
+                    }
+                }
+            }
+            else{
+                cout << "No matching node present in the list with key "<< k << endl;
+                return;
+            }
         }
 };
 
