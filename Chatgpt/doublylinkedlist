@@ -1,0 +1,231 @@
+/******************************************************************************
+Doubly Linked List with C++
+
+*******************************************************************************/
+#include <iostream>
+
+using namespace std;
+
+class Node{
+    public:
+        int key;
+        int data;
+        Node* prev;
+        Node* next;
+        
+        Node(){
+            key = 0;
+            data = 0;
+            prev = nullptr;
+            next = nullptr;
+        }
+        
+        Node(int k, int d){
+            key = k;
+            data = d;
+            prev = nullptr;
+            next = nullptr;
+        }
+};
+
+class DoublyLinkedList{
+    public:
+        Node* head;
+        
+        DoublyLinkedList(){
+            head = nullptr;
+        }
+        
+        DoublyLinkedList(Node* n){
+            head = n;
+        }
+        
+        // Check if Node exist using key value
+        Node* checkifNodeExist(int k){
+            Node* temp = nullptr;
+            Node* ptr = head;
+            
+            while(ptr != nullptr){
+                if(ptr->key == k){
+                    temp = ptr;
+                }
+                ptr = ptr->next;
+            }
+            return temp;
+        }
+        
+        // Append a node to the List
+        void appendNode(Node* n){
+            if(checkifNodeExist(n->key) != nullptr){
+                cout << "Node already existd with the key value" << endl;
+            }
+            else{
+                if(head == nullptr){
+                    head = n;
+                    cout << "Node appended as Head Node" << endl;
+                }else{
+                    Node* ptr = head;
+                    while(ptr->next != nullptr){
+                        ptr = ptr->next;
+                    }
+                    ptr->next = n;
+                    n->prev = ptr;
+                    cout << "Node appended at the end" << endl;
+                }
+            }
+        }
+        
+        void prependNode(Node* n){
+            if(checkifNodeExist(n->key) != nullptr){
+                cout << "Node already existd with the key value" << endl;
+            }
+            else{
+                head->prev = n;
+                n->next = head;
+                head = n;
+                cout << "Node Prepended" << endl;
+            }
+        }
+        
+        void insertNode(int k, Node* n){
+            Node* ptr = checkifNodeExist(k);
+            if(ptr == nullptr){
+                cout << "No Node exist with the key value" << endl;
+            }else{
+                if(checkifNodeExist(n->key) != nullptr){
+                    cout << "Node already exists with the key value" << endl;
+                }else{
+                    cout << "Inserting" << endl;
+                    Node *nextNode = ptr->next;
+                    
+                    if(nextNode == nullptr){
+                        ptr->next = n;
+                        n->prev = ptr;
+                        cout << "Node Inserted at the end" << endl;
+                    }else{
+                        n->next = nextNode;
+                        nextNode->prev = n;
+                        n->prev = ptr;
+                        ptr->next = n;
+                        cout << "Node Inserted in between" << endl;
+                    }
+                }
+            }
+        }
+        
+        void deleteNode(int k){
+            Node* ptr = checkifNodeExist(k);
+            if(ptr == nullptr){
+                cout << "No Node exist with the key value" << endl;
+            }else{
+                if(head->key == k){
+                    head = head->next;
+                    cout << "Node unlinked with key value " << k << endl; 
+                }
+                else{
+                    Node* prevnode = ptr->prev;
+                    Node* nextnode = ptr->next;
+                    
+                    if (nextnode == nullptr){
+                        prevnode->next = nullptr;
+                        cout << "Node deleted at the end" << endl;
+                    }else{
+                        prevnode->next = nextnode;
+                        nextnode->prev = prevnode;
+                        cout << "Node deleted in between" << endl;
+                    }
+                }
+            }
+        }
+        
+        void updateNode(int k, int d){
+            Node* ptr = checkifNodeExist(k);
+            if(ptr == nullptr){
+                cout << "No Node exist with the key value" << endl;
+            }else{
+                ptr->data = d;
+                cout << "No updated " << endl;
+            }
+        }
+
+        void printList(){
+            if(head == nullptr){
+                cout << "No nodes exists in the list " << endl;
+            }else{
+            Node *temp = head;
+                while(temp != nullptr){
+                    cout << "( " << temp->key << " , " << temp->data << ") <--> ";
+                    temp = temp->next;
+                }
+            }
+        }
+    
+};
+
+int main()
+{
+    DoublyLinkedList d;
+    int option;
+    int key1, k1, data1;
+    
+    do{
+        cout << "Enter an option from the below menu" << endl;
+        cout << "1. append Node" << endl;
+        cout << "2. Prepend Node" << endl;
+        cout << "3. Insert Node" << endl;
+        cout << "4. Delete Node" << endl;
+        cout << "5. Update Node" << endl;
+        cout << "6. Print" << endl;
+        cout << "0. To exit" << endl;
+        cin >> option;
+        Node* n1 = new Node();
+        switch(option){
+            case 0:
+                break;
+            case 1:
+                cout << " Enter key and data of the node to be appended" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                d.appendNode(n1);
+                break;
+            case 2:
+                cout << " Enter key and data of the node to be appended" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                d.prependNode(n1);
+                break;
+            case 3:
+                cout << "Enter the key of the node after which you would like to insert a  new node" << endl;
+                cin >> k1;
+                cout << "Insert the key and data of the new node" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                d.insertNode(k1, n1);
+                break;
+            case 4:
+                cout << "Delete Node by key operation \n Enter the key value" << endl;
+                cin >> k1;
+                d.deleteNode(k1);
+                break;
+            case 5:
+                cout << "Update Node operation \n Enter the key and data value "<< endl;
+                cin >> k1;
+                cin >> data1;
+                d.updateNode(k1, data1);
+                break;
+            case 6:
+                d.printList();
+                break;
+            default:
+                cout << "Enter proper option"<< endl;
+        }
+    }while(option != 0);
+
+    return 0;
+}
