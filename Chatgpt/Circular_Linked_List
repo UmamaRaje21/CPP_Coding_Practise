@@ -1,0 +1,148 @@
+/******************************************************************************
+
+Circular Linked List
+
+*******************************************************************************/
+#include <iostream>
+
+using namespace std;
+
+class Node{
+    public:
+        int key;
+        int data;
+        Node* next;
+        
+        Node(){
+            key = 0;
+            data = 0;
+            next = nullptr;
+        }
+        
+        Node(int k, int d){
+            key = k;
+            data = d;
+        }
+}; 
+
+class CircularLinkedList{
+    public:
+        Node* head;
+        
+        CircularLinkedList(){
+            head = nullptr;
+        }
+        
+        CircularLinkedList(Node* n){
+            head = n;
+        }
+        
+        Node* checkifNodeExists(int k){
+            Node* temp = nullptr;
+            Node* ptr = head;
+            
+            if(ptr == nullptr){
+                return temp;
+            }else{
+                do{
+                    if(ptr->key == k){
+                        temp = ptr;
+                    }
+                    ptr = ptr->next;
+                    
+                }while(ptr != head)
+                return temp;
+            }
+        }
+        
+        void appendNode(Node* newnode){
+            if(checkifNodeExists(newnode->key) != nullptr){
+                cout << "Node already exists, Please use other key value" << endl;
+            }else{
+                if(head == nullptr){
+                    head = newnode;
+                    newnode->next = head;
+                    cout << "Node appended as headnode" << endl;
+                }else{
+                    Node* ptr = head;
+                    while(ptr->next != head){
+                        ptr = ptr->next;
+                    }
+                    ptr->next = newnode;
+                    newnode->next = head;
+                    cout << "Node appended at the end of the list" << endl;
+                }
+            }
+        }
+        
+        void prependNode(Node* newnode){
+            if(checkifNodeExists(newnode->key) != nullptr){
+                cout << "Node already exists, Please use other key value" << endl;
+            }else{
+                if(head == nullptr){
+                    head = newnode;
+                    newnode->next = head;
+                    cout << "Node appended as headnode" << endl;
+                }else{
+                    Node *ptr = head;
+                    while(ptr->next != head){
+                        ptr = ptr->next;
+                    }
+                    ptr->next = newnode;
+                    newnode->next = head;
+                    head = newnode;
+                    cout << "Prepended Node at the start" << endl;
+                }
+            }
+        }
+        
+        void insertNode(int k, Node* newNode){
+            Node* ptr = checkifNodeExists(k);
+            if(ptr == nullptr){
+                cout << "No node exists with the key value" << endl;
+            }else{
+                if(checkifNodeExists(newNode->key) == nullptr){
+                    cout << "Node exists with the key value, try a unique key" << endl;
+                }else{
+                    if(ptr->next == head){
+                        newNode->next = head;
+                        ptr->next = newNode;
+                        cout << "Node inserted at the end" << endl;
+                    }else{
+                        newNode->next = ptr->next;
+                        ptr->next = newNode;
+                        cout << "Node inserted in betweeen" << endl;            
+                    }
+                }
+            }
+        }
+        
+        void deleteNode(int k){
+            Node* ptr = checkifNodeExists(k);
+            if(ptr == nullptr){
+                cout << "No node exists with the key value" << endl;
+            }else{
+                if(ptr == head){
+                    if(ptr->next == head){
+                        head = nullptr;
+                    }else{
+                        Node* temp = head;
+                        while(temp->next != head){
+                            temp = temp->next;
+                        }
+                        temp->next = head->next;
+                        head = head->next;
+                        cout << "Node unlinked with key values" << endl;
+                    }
+                }else{
+                    //Need to write else part
+                }
+            }
+        }
+};
+
+int main()
+{
+
+    return 0;
+}
