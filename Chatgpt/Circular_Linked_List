@@ -50,7 +50,7 @@ class CircularLinkedList{
                     }
                     ptr = ptr->next;
                     
-                }while(ptr != head)
+                }while(ptr != head);
                 return temp;
             }
         }
@@ -101,7 +101,7 @@ class CircularLinkedList{
             if(ptr == nullptr){
                 cout << "No node exists with the key value" << endl;
             }else{
-                if(checkifNodeExists(newNode->key) == nullptr){
+                if(checkifNodeExists(newNode->key) != nullptr){
                     cout << "Node exists with the key value, try a unique key" << endl;
                 }else{
                     if(ptr->next == head){
@@ -136,13 +136,115 @@ class CircularLinkedList{
                     }
                 }else{
                     //Need to write else part
+                    Node* temp = nullptr;
+                    Node* prevptr = head;
+                    Node* currentptr = head->next;
+                    
+                    while(currentptr != nullptr){
+                        if(currentptr->key == k){
+                            temp = currentptr;
+                            currentptr = nullptr;
+                        }else{
+                            prevptr = prevptr->next;
+                            currentptr = currentptr->next;
+                        }
+                    }
+                    prevptr->next = temp->next;
+                    cout << "Node unlinked with key value " << k << endl;
                 }
             }
         }
+        
+        void updateNode(int k, int d){
+            Node* ptr = checkifNodeExists(k);
+            if(ptr == nullptr){
+                cout << "No node exists with the key value" << endl;
+            }else{
+                ptr->data = d;
+                cout << "Node data updated successfully" << endl;
+            }
+        }
+        
+        void printList(){
+            if(head == nullptr){
+                cout << "No nodes are present in the list" << endl;
+            }else{
+                Node* temp = head;
+                cout << endl << "Head Address " << head << endl;  
+                
+                do{
+                    cout << "(" << temp->key << "," << temp->data << "," << temp->next << ")-->";
+                    temp = temp->next;
+                }while(temp != head);
+            }
+        }
+    
 };
 
 int main()
 {
+    CircularLinkedList obj;
+    int option;
+    int key1, k1, data1;
+    
+    do{
+        cout << "Enter an option from the below menu" << endl;
+        cout << "1. append Node" << endl;
+        cout << "2. Prepend Node" << endl;
+        cout << "3. Insert Node" << endl;
+        cout << "4. Delete Node" << endl;
+        cout << "5. Update Node" << endl;
+        cout << "6. Print" << endl;
+        cout << "0. To exit" << endl;
+        cin >> option;
+        Node* n1 = new Node();
+        switch(option){
+            case 0:
+                break;
+            case 1:
+                cout << " Enter key and data of the node to be appended" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                obj.appendNode(n1);
+                break;
+            case 2:
+                cout << " Enter key and data of the node to be appended" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                obj.prependNode(n1);
+                break;
+            case 3:
+                cout << "Enter the key of the node after which you would like to insert a  new node" << endl;
+                cin >> k1;
+                cout << "Insert the key and data of the new node" << endl;
+                cin >> key1;
+                cin >> data1;
+                n1->key = key1;
+                n1->data = data1;
+                obj.insertNode(k1, n1);
+                break;
+            case 4:
+                cout << "Delete Node by key operation \n Enter the key value" << endl;
+                cin >> k1;
+                obj.deleteNode(k1);
+                break;
+            case 5:
+                cout << "Update Node operation \n Enter the key and data value "<< endl;
+                cin >> k1;
+                cin >> data1;
+                obj.updateNode(k1, data1);
+                break;
+            case 6:
+                obj.printList();
+                break;
+            default:
+                cout << "Enter proper option"<< endl;
+        }
+    }while(option != 0);
 
     return 0;
 }
