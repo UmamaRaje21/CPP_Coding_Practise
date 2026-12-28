@@ -1,0 +1,39 @@
+/******************************************************************************
+
+Binary Search Algorithm
+
+*******************************************************************************/
+#include <iostream>
+
+using namespace std;
+
+int binarySearch(int a[], int left, int right, int num){
+    int mid;
+    while(left <= right){
+        mid = left + (right - left)/2;
+        if(a[mid] == num){
+            return mid;
+        }else if(a[mid] < num){
+            left = mid + 1;
+        }else{
+            right = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int main()
+{
+    int arr[10] = {1, 4, 50, 66, 77, 80, 82, 84, 87, 90};
+    cout << "Enter the element to be searched" << endl;
+    int num;
+    cin >> num;
+    int result = binarySearch(arr, 0, 9, num);
+    if(result == -1){
+        cout << "Element is not found in the list" << endl;
+    }else{
+        cout << "Element is present at position " << result + 1 << endl;
+    }
+
+    return 0;
+}
