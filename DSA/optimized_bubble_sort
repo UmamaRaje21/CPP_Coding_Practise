@@ -1,0 +1,115 @@
+/******************************************************************************
+
+Optimized Bubble Sort Algorithm
+
+*******************************************************************************/
+#include <iostream>
+
+using namespace std;
+
+void bubble_Sort_Assending(int a[]){
+    int temp = 0, rounds = 0;
+    for(int i = 0; i < 5; i++){
+        rounds++;
+        for (int j = 0 ; j < 5 - i - 1; j++){
+            if(a[j] < a[j+1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+    }
+    cout << "Number of rounds in Assending: " << rounds << endl;
+}
+
+
+void optimized_bubble_Sort_Assending(int a[]){
+    int temp = 0, rounds = 0;
+    bool flag;
+    for(int i = 0; i < 5; i++){
+        rounds++;
+        flag = false;
+        for (int j = 0 ; j < 5 - i - 1; j++){
+            if(a[j] > a[j+1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+                flag = true;
+            }
+        }
+        if(flag == false){
+            break;
+        }
+    }
+    cout << "Number of rounds in Optimized Assending: " << rounds << endl;
+
+}
+
+void bubbleSortDescending(int a[]){
+    int temp = 0, rounds = 0;
+    for(int i = 0; i < 5; i++){
+        rounds++;
+        for (int j = 0 ; j < 5 - i - 1; j++){
+            if(a[j] < a[j+1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+    }
+    cout << "Number of rounds in Descending: " << rounds << endl;
+}
+
+void optimized_bubble_Sort_Descending(int a[]){
+    int temp = 0, rounds = 0;
+    bool flag;
+    for(int i = 0; i < 5; i++){
+        flag = false;
+        rounds++;
+        for (int j = 0 ; j < 5 - i - 1; j++){
+            if(a[j] < a[j+1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+                flag = true;
+            }
+        }
+        if(flag == false){
+            break;
+        }
+    }
+    cout << "Number of rounds in Optimized Desending: " << rounds << endl;
+}
+
+
+int main()
+{
+    int arr[5] = {1, 7, 5, 12, 3};
+    cout << "Unsorted array" << endl;
+    for (int i=0; i<5; i++){
+        cout << arr[i] << " " ;
+    }
+    cout << endl;
+    
+    //bubble_Sort_Assending(arr); //Uncomment and check the number of rounds
+    optimized_bubble_Sort_Assending(arr); // Use one at a time to check the number of rounds
+
+    cout << "Sorted array Assending order" << endl;
+    for (int i=0; i<5; i++){
+        cout << arr[i] << " " ;
+    }
+    cout << endl;
+    
+    int arr_1[5] = {1, 7, 5, 12, 3};
+    
+    //bubbleSortDescending(arr_1); //Uncomment and check the number of rounds
+    optimized_bubble_Sort_Descending(arr_1); // Use one at a time to check the number of rounds
+
+    cout << "Sorted array Descending order" << endl;
+    for (int i=0; i<5; i++){
+        cout << arr_1[i] << " " ;
+    }
+    cout << endl;
+
+    return 0;
+}
